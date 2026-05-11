@@ -169,7 +169,7 @@ class Koi{
     if(near&&nd<400){let st=createVector(near.x-this.position.x,near.y-this.position.y);
       st.setMag(P.v*1.5);st.sub(this.velocity);st.limit(P.f*2);
       if(nd<14){near.eaten=true;rips.push(new Rip(near.x,near.y));
-        if(random()<0.2&&envs.length<1){const me=this;setTimeout(()=>{if(envs.length<1)envs.push({x:me.position.x,y:me.position.y-10,phase:random(TWO_PI),age:0})},900)}}
+        if((li===0||random()<0.06)&&envs.length<1){const me=this;setTimeout(()=>{if(envs.length<1)envs.push({x:me.position.x,y:me.position.y-10,phase:random(TWO_PI),age:0})},900)}}
       return st}return createVector()}
   edges(){const m=50;if(this.position.x>width+m)this.position.x=-m;else if(this.position.x<-m)this.position.x=width+m;
     if(this.position.y>height+m)this.position.y=-m;else if(this.position.y<-m)this.position.y=height+m}
